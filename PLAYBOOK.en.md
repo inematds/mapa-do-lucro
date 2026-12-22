@@ -7,7 +7,7 @@ From an empty folder to a working kit.
 A calculator that shows how much profit you earn per hour on each service and simulates shifting hours from one service to another.
 
 ```
-tabela de serviços → conferência dos números → lucro por hora e peso → simulação da troca → decisão
+service table → number check → profit per hour and share → simulated shift of hours → decision
 ```
 
 ## Before you start
@@ -19,8 +19,8 @@ tabela de serviços → conferência dos números → lucro por hora e peso → 
 
 | File | What it’s for |
 |---|---|
-| `README.md` | overview and commands |
-| `PLAYBOOK.md` | this manual |
+| `README.en.md` | overview and commands |
+| `PLAYBOOK.en.md` | this manual |
 | `mapa.py` | the program |
 | `exemplos/servicos.csv` | 4 services with made-up numbers |
 | `tests/test_mapa.py` | 8 tests |

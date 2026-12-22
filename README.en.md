@@ -19,7 +19,7 @@ To build it from scratch, see [PLAYBOOK.en.md](PLAYBOOK.en.md).
 Open Claude Code or Codex and paste the following.
 
 ```
-Read the repository at https://github.com/inematds/mapa-do-lucro (the README and mapa.py). Explain in plain language what it calculates. Do not install or change anything until I say yes. Then ask me about the services I sell, one at a time. For each service, ask for the revenue, the costs I pay to others, and the hours I spend. Use the same time period for all of them. If I do not know the hours, help me estimate them and mark them as estimates. Create the file in my folder, run the program, and explain the results. At the end, suggest two ways I could shift hours between services and tell me what would need to be true for each one to work. Do not make up any of my numbers.
+Read the repository at https://github.com/inematds/mapa-do-lucro (README.en.md and mapa.py). Explain in plain language what it calculates. Do not install or change anything until I say yes. Then ask me about the services I sell, one at a time. For each service, ask for the revenue, the costs I pay to others, and the hours I spend. Use the same time period for all of them. If I do not know the hours, help me estimate them and mark them as estimates. Create the file in my folder, run the program, and explain the results. At the end, suggest two ways I could shift hours between services and tell me what would need to be true for each one to work. Do not make up any of my numbers.
 ```
 
 **Don’t have Claude Code or Codex?** They may require a subscription. The [guide](https://inematds.github.io/mapa-do-lucro/guia/en/) has a form you can use to compare two services right on the page, for free and without installing anything.

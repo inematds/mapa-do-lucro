@@ -520,7 +520,7 @@
 <ul class="lista">
 <li><div><strong>Increase your profit.</strong><span>It shows you the math. Selling and delivering are up to you.</span></div></li>
 <li><div><strong>Do your accounting.</strong><span>The kit includes taxes only if you add them to your costs. Ask your accountant for help with that.</span></div></li>
-<li><div><strong>Tell you how much to charge.</strong><span>INEMA has another free kit for that, <a href="https://inematds.github.io/kit-quanto-cobrar/guia/" target="_blank" rel="noopener">kit-quanto-cobrar</a>.</span></div></li>
+<li><div><strong>Tell you how much to charge.</strong><span>INEMA has another free kit for that, <a href="https://inematds.github.io/kit-quanto-cobrar/guia/en/" target="_blank" rel="noopener">kit-quanto-cobrar</a>.</span></div></li>
 </ul>
 </div>
 </div>
@@ -540,7 +540,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/mapa-do-lucro repository (the README and mapa.py). Explain in plain English what the program calculates. Wait for my approval before you install or change anything. Then ask me about the services I sell, one at a time. For each service, ask for the revenue, what I paid others, and the hours I worked. Use the same time period for all those figures. If I don't know the hours, help me estimate them and label them as estimates. Create the file in my folder, run the program, and explain the results. Finally, suggest two ways I could shift hours between services and tell me what would need to be true for each one to work. Don't make up any of my numbers.</pre>
+<pre id="pedidoTxt">Read the https://github.com/inematds/mapa-do-lucro repository (README.en.md and mapa.py). Explain in plain English what the program calculates. Wait for my approval before you install or change anything. Then ask me about the services I sell, one at a time. For each service, ask for the revenue, what I paid others, and the hours I worked. Use the same time period for all those figures. If I don't know the hours, help me estimate them and label them as estimates. Create the file in my folder, run the program, and explain the results. Finally, suggest two ways I could shift hours between services and tell me what would need to be true for each one to work. Don't make up any of my numbers.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -567,7 +567,7 @@
 <h2>Verified by the kit’s tests</h2>
 <div class="numeros">
 <div class="numero"><b>8 out of 8</b><span>automated tests passed on December 22, 2026. They cover the example calculations, changes to hours, a loss, zero revenue, commas as decimal separators, and the wrong file.</span></div>
-<div class="numero"><b>R$ 60 × R$ 350</b><span>per hour in the kit’s example, comparing a custom project with a workshop. The numbers are made up to show how the math works.</span></div>
+<div class="numero"><b>R$ 60 vs. R$ 350</b><span>per hour in the kit’s example, comparing a custom project with a workshop. The numbers are made up to show how the math works.</span></div>
 <div class="numero"><b>4 columns</b><span>are all you need to fill in: service, revenue, hours, and costs.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">The tests are in the kit’s tests folder. The example is in exemplos/servicos.csv.</p>
@@ -596,8 +596,9 @@
 <script>
 (function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
 function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
-var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?Math.round((r-c)/h*100)/100:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
-function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a>b?'a':b>a?'b':'i';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
+var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(Math.round(r*100)-Math.round(c*100))/h/100:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
+function igual(a,b){return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b))||a.toFixed(2)===b.toFixed(2)}
+function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':igual(a,b)?'i':a>b?'a':'b';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
 f.addEventListener('input',t);t()})();
 </script>
 

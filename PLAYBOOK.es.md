@@ -7,7 +7,7 @@ De una carpeta vacía a un kit que funciona.
 Una calculadora que muestra cuánto ganas por cada hora de cada servicio y simula qué pasa si pasas horas de un servicio a otro.
 
 ```
-tabela de serviços → conferência dos números → lucro por hora e peso → simulação da troca → decisão
+tabla de servicios → verificación de los números → ganancia por hora y peso → simulación del cambio de horas → decisión
 ```
 
 ## Antes de empezar
@@ -19,8 +19,8 @@ tabela de serviços → conferência dos números → lucro por hora e peso → 
 
 | Archivo | Para qué sirve |
 |---|---|
-| `README.md` | presentación y comandos |
-| `PLAYBOOK.md` | este manual |
+| `README.es.md` | presentación y comandos |
+| `PLAYBOOK.es.md` | este manual |
 | `mapa.py` | el programa |
 | `exemplos/servicos.csv` | 4 servicios con cifras inventadas |
 | `tests/test_mapa.py` | 8 pruebas |

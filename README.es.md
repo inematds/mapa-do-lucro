@@ -19,7 +19,7 @@ Para construirlo desde cero: [PLAYBOOK.es.md](PLAYBOOK.es.md)
 Abre Claude Code o Codex y pega lo siguiente:
 
 ```
-Lee el repositorio https://github.com/inematds/mapa-do-lucro (el README y mapa.py). Explícame con palabras sencillas qué calcula. No instales ni cambies nada hasta que te diga que sí. Luego pregúntame qué servicios vendo y, para cada uno, de uno en uno, pregúntame cuáles son los ingresos, los costos que pagué a otras personas o empresas y las horas que dediqué, siempre del mismo período. Si no sé cuántas horas fueron, ayúdame a estimarlas y márcalas como estimación. Crea el archivo en mi carpeta, ejecuta el programa y explícame el resultado. Al final, sugiéreme dos formas de reasignar horas que pueda probar y dime qué tendría que cumplirse para que funcione cada una. No inventes datos sobre mi negocio.
+Lee el repositorio https://github.com/inematds/mapa-do-lucro (README.es.md y mapa.py). Explícame con palabras sencillas qué calcula. No instales ni cambies nada hasta que te diga que sí. Luego pregúntame qué servicios vendo y, para cada uno, de uno en uno, pregúntame cuáles son los ingresos, los costos que pagué a otras personas o empresas y las horas que dediqué, siempre del mismo período. Si no sé cuántas horas fueron, ayúdame a estimarlas y márcalas como estimación. Crea el archivo en mi carpeta, ejecuta el programa y explícame el resultado. Al final, sugiéreme dos formas de reasignar horas que pueda probar y dime qué tendría que cumplirse para que funcione cada una. No inventes datos sobre mi negocio.
 ```
 
 **¿No tienes Claude Code ni Codex?** Es posible que necesites una suscripción. En la [guía](https://inematds.github.io/mapa-do-lucro/guia/es/) puedes comparar dos servicios en la misma página, gratis y sin instalar nada.
