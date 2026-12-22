@@ -289,6 +289,7 @@
 .ml .t{height:18px;border-radius:5px;background:var(--line);overflow:hidden}.ml .t i{display:block;height:100%;background:var(--sky)}.ml .t i.b{background:var(--fill)}
 .mc{display:grid;gap:8px;font:700 1rem Sora,sans-serif}.mc div{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.mc .f{border-color:var(--fill)}
 .mm{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font:600 .86rem Inter,sans-serif}.mm div{border:1px solid var(--line);border-radius:12px;padding:12px}.mm b{display:block;font:800 1.35rem Sora,sans-serif}.mm .w{grid-column:1/-1;border-color:var(--fill)}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.ficha fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:grid;gap:12px;min-width:0}.ficha legend{font:800 1.05rem Sora,sans-serif;padding:0 6px}.ficha label{display:grid;gap:6px;font:600 .95rem Inter,sans-serif}.ficha input{font:500 1rem Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.ficha .res{border-left:3px solid var(--fill);padding:8px 14px;margin:0}.ficha .res b{font:800 1.3rem Sora,sans-serif}
 </style>
 </head>
 <body>
@@ -315,13 +316,13 @@
 <figure class="f2"><img alt="Banner do Mapa do Lucro: qual serviço dá lucro?" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
-<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn" href="#ficha">Comparar dois serviços agora</a>
 <a class="btn ghost" href="#jeitos">Ver as 3 contas</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Você preenche uma tabela de 4 colunas.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Seus números não saem do seu computador.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No exemplo, o serviço de 57% da receita é o que menos rende por hora.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Compare dois serviços nesta página.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A ficha e o programa não enviam os seus números a ninguém.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No exemplo, com números inventados, o serviço de 57% da receita é o que menos rende por hora.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Imagem de capa do Mapa do Lucro" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -350,15 +351,15 @@
 <article class="pub"><img alt="Dono de uma agência pequena no estúdio" class="quem-img" height="507" loading="lazy" src="assets/quem-agencia.jpg" width="760"/>
 <h3>Você tem uma agência pequena</h3>
 <p>O mês fecha com faturamento bom e conta apertada. Você quer saber qual projeto está comendo a margem.</p>
-<p class="usa">Usa: o lucro por hora e o peso</p></article>
+<p class="usa">Veja: o lucro por hora e o peso</p></article>
 <article class="pub"><img alt="Consultora no escritório" class="quem-img" height="507" loading="lazy" src="assets/quem-autonomo.jpg" width="760"/>
 <h3>Você trabalha por conta própria</h3>
 <p>Sua agenda está cheia e não cabe mais cliente. Você precisa escolher o que manter.</p>
-<p class="usa">Usa: a troca de horas</p></article>
+<p class="usa">Veja: a troca de horas</p></article>
 <article class="pub"><img alt="Técnico na oficina" class="quem-img" height="507" loading="lazy" src="assets/quem-tecnico.jpg" width="760"/>
 <h3>Você faz e também ensina</h3>
 <p>Você entrega projeto e às vezes dá um treinamento. Quer ver, em número, qual dos dois compensa.</p>
-<p class="usa">Usa: as três contas</p></article>
+<p class="usa">Veja: as três contas</p></article>
 </div>
 </div></section>
 
@@ -377,7 +378,7 @@
 <article class="passo">
 <header><span class="n">2</span><h3>O programa faz as contas</h3></header>
 <div class="quem"><span class="tag prog">O programa</span><p>Calcula o lucro, divide pelas horas e põe os serviços em ordem, do que mais rende ao que menos rende.</p></div>
-<p class="porque"><span>Por quê</span> A ordem por hora costuma ser diferente da ordem por faturamento.</p>
+<p class="porque"><span>Por quê</span> A ordem por hora pode ser bem diferente da ordem por faturamento.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>Você testa uma troca</h3></header>
@@ -439,6 +440,26 @@
 </div>
 </div></section>
 
+<section id="ficha"><div class="wrap">
+<p class="kicker">Teste aqui</p>
+<h2>Compare dois serviços, sem instalar nada</h2>
+<p class="sub">Troque os números pelos seus, sempre do mesmo período. Nada sai do seu aparelho.</p>
+<div class="ficha" id="fichaMl">
+<fieldset data-s="a"><legend>Serviço A</legend>
+<label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="60000"/></label>
+<label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="36000"/></label>
+<label>Horas suas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
+<p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
+<fieldset data-s="b"><legend>Serviço B</legend>
+<label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="24000"/></label>
+<label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="3000"/></label>
+<label>Horas suas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
+<p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
+</div>
+<p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>O serviço A rende mais por hora.</span><span data-g="b" hidden>O serviço B rende mais por hora.</span><span data-g="i" hidden>Os dois rendem o mesmo por hora.</span><span data-g="e" hidden>Preencha receita e custos com zero ou mais, e horas acima de zero.</span></p>
+<p class="mut">Os números que já vêm preenchidos são o projeto sob medida e o workshop do exemplo do kit. Para vários serviços e para testar a troca de horas, use o programa.</p>
+</div></section>
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Questões importantes</p>
 <h2>Duas dúvidas antes de decidir</h2>
@@ -465,7 +486,7 @@
 </div>
 <div class="questao">
 <h3 class="q-tit"><span class="n">2</span>E se eu não anotei as horas?</h3>
-<p class="sub">Comece com uma estimativa e melhore depois. Uma semana anotando já corrige boa parte do chute.</p>
+<p class="sub">Comece com uma estimativa e melhore depois. Anotar por uma semana já ajuda a corrigir o chute.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Para estimar</h3>
@@ -489,9 +510,9 @@
 <div class="bloco">
 <h3>Você precisa de</h3>
 <ul class="lista sim">
-<li><div><strong>Um computador com Python 3.8 ou mais novo.</strong><span>Python é a linguagem em que o kit foi escrito. No Linux ele costuma já vir; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim.</span></div></li>
-<li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que rodam programas no seu computador e pedem licença antes. O kit também roda sem elas.</span></div></li>
-<li><div><strong>Nada pago.</strong><span>Sem conta, sem internet na hora de rodar. Testado em Linux, com Python 3, em 22/12/2026.</span></div></li>
+<li><div><strong>Para o programa: um computador com Python 3.8 ou mais novo.</strong><span>Python é a linguagem em que o kit foi escrito. No Linux ele costuma já vir; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim.</span></div></li>
+<li><div><strong>Só para usar com a IA: Claude Code ou Codex.</strong><span>São IAs que rodam programas no seu computador e pedem licença antes. Podem exigir assinatura paga. Sem elas, use a <a href="#ficha">ficha desta página</a>, grátis.</span></div></li>
+<li><div><strong>O kit não custa nada.</strong><span>O programa roda sem conta e sem internet. Testado em Linux, com Python 3, em 22/12/2026.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -499,7 +520,7 @@
 <ul class="lista">
 <li><div><strong>Aumentar o seu lucro.</strong><span>Ele mostra a conta. Vender e entregar continuam com você.</span></div></li>
 <li><div><strong>Fazer a sua contabilidade.</strong><span>Imposto só entra se você somar nos custos. Para isso, fale com o seu contador.</span></div></li>
-<li><div><strong>Dizer quanto cobrar.</strong><span>Para isso há outro kit grátis do INEMA, o kit-quanto-cobrar.</span></div></li>
+<li><div><strong>Dizer quanto cobrar.</strong><span>Para isso há outro kit grátis do INEMA, o <a href="https://inematds.github.io/kit-quanto-cobrar/guia/" target="_blank" rel="noopener">kit-quanto-cobrar</a>.</span></div></li>
 </ul>
 </div>
 </div>
@@ -507,7 +528,7 @@
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">Na prática</p>
-<h2>Para começar, cole este pedido na sua IA</h2>
+<h2>Já usa uma IA no computador? Cole este pedido nela</h2>
 <ol class="tres">
 <li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
 <li><p>Cole o pedido. A IA lê o kit e pergunta os seus serviços, um por vez.</p></li>
@@ -523,8 +544,8 @@
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Veja <a href="#jeitos">as 3 contas</a> com o exemplo pronto.</p></div>
-<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O repositório é <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">github.com/inematds/mapa-do-lucro</a>.</p></div>
+<div class="bloco"><h3>Não usa essas IAs?</h3><p class="mut">Use a <a href="#ficha">ficha</a> e compare dois serviços por vez.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. A pasta do projeto fica em <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">github.com/inematds/mapa-do-lucro</a>.</p></div>
 <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/mapa-do-lucro/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/mapa-do-lucro/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
@@ -551,7 +572,7 @@
 <p class="kicker">Perguntas</p>
 <h2>Perguntas antes de começar</h2>
 <div class="faq">
-<details><summary>Preciso programar?</summary><p>Não. Você cola o pedido e responde às perguntas da IA.</p></details>
+<details><summary>Preciso programar?</summary><p>Não. Use a ficha desta página, ou cole o pedido e responda às perguntas da sua IA.</p></details>
 <details><summary>Meus números vão para a internet?</summary><p>O programa não usa internet. Se você pedir ajuda ao Claude ou ao Codex, o que você digitar na conversa passa pela IA deles.</p></details>
 <details><summary>Serve para quem vende produto?</summary><p>Ele foi feito para serviço, em que a hora é o limite. Para produto, a margem por item costuma dizer mais.</p></details>
 <details><summary>Ponho o meu salário nos custos?</summary><p>Não. O seu tempo já aparece nas horas. Se somar os dois, conta duas vezes.</p></details>
@@ -562,9 +583,18 @@
 <section class="fecho"><div class="wrap">
 <h2>Qual dos seus serviços você acha que mais rende por hora?</h2>
 <p>O kit Mapa do Lucro é grátis no inema.club, direto na internet.</p>
-<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<div class="cta"><a class="btn" href="#ficha">Comparar dois serviços agora</a></div>
 <p class="tresv"><a href="https://github.com/inematds/mapa-do-lucro/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">O kit no GitHub</a></p>
 </div></section>
+
+
+<script>
+(function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
+function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
+var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(r-c)/h:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
+function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a>b?'a':b>a?'b':'i';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
+f.addEventListener('input',t);t()})();
+</script>
 
 </main>
 

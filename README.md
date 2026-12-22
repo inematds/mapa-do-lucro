@@ -6,7 +6,7 @@
 
 ## O que é
 
-O Mapa do Lucro é um kit gratuito para quem vende serviço, fatura e não vê sobrar. Você anota receita, custos e horas de cada serviço. O programa mostra o lucro por hora, quanto cada serviço pesa na receita e no seu tempo, e o que muda se você levar horas de um para outro. Os seus números ficam no seu computador. Ele não faz contabilidade nem diz quanto cobrar.
+O Mapa do Lucro é um kit gratuito para quem vende serviço, fatura e não vê sobrar. Você anota receita, custos e horas de cada serviço. O programa mostra o lucro por hora, quanto cada serviço pesa na receita e no seu tempo, e o que muda se você levar horas de um para outro. O programa não envia os seus números a ninguém. Ele não faz contabilidade nem diz quanto cobrar.
 
 ## 📖 Guia de uso
 
@@ -22,7 +22,7 @@ Abra o Claude Code ou o Codex e cole:
 Leia o repositório https://github.com/inematds/mapa-do-lucro (o README e o mapa.py). Me explique em linguagem simples o que ele calcula. Não instale nem mude nada antes do meu sim. Depois me pergunte, um por vez, os serviços que eu vendo e, de cada um, a receita, os custos pagos a outros e as horas, sempre do mesmo período. Se eu não souber as horas, me ajude a estimar e marque como estimativa. Monte o arquivo na minha pasta, rode o mapa e me explique o resultado. No fim, sugira duas trocas de horas para eu testar e diga o que precisaria ser verdade para cada uma funcionar. Não invente número meu.
 ```
 
-**Quer só entender, sem instalar?** Leia o [guia](https://inematds.github.io/mapa-do-lucro/guia/).
+**Não tem o Claude Code nem o Codex?** Eles podem exigir assinatura. O [guia](https://inematds.github.io/mapa-do-lucro/guia/) tem uma ficha para comparar dois serviços na própria página, grátis e sem instalar nada.
 **Onde baixar?** Não há instalador. O repositório é https://github.com/inematds/mapa-do-lucro.
 
 ---
