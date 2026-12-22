@@ -23,7 +23,7 @@ tabla de servicios → verificación de los números → ganancia por hora y pes
 | `PLAYBOOK.es.md` | este manual |
 | `mapa.py` | el programa |
 | `exemplos/servicos.csv` | 4 servicios con cifras inventadas |
-| `tests/test_mapa.py` | 8 pruebas |
+| `tests/test_mapa.py` | 11 pruebas |
 
 ## Paso 1: Crear la carpeta
 
@@ -60,7 +60,7 @@ Verifica con `ls exemplos`. Debe aparecer servicos.csv.
 Pega este pedido:
 
 ```
-Crea mapa.py en Python puro. Debe leer un CSV con las columnas servico, receita, horas y custos. Rechaza un encabezado distinto, un servicio repetido, una cantidad de horas igual a cero, un número inválido y cualquier fila con una columna de más o de menos (esto puede pasar si se usa una coma para separar los centavos). Muestra un mensaje claro en cada caso. Muestra la ganancia, la ganancia por hora, el porcentaje de los ingresos y el porcentaje de las horas, en orden de ganancia por hora. Con --mover, --de y --para, simula el traslado de horas de un servicio a otro y ajusta los ingresos y los costos en la misma proporción. Aclara que es un cálculo, no una promesa.
+Crea mapa.py en Python puro. Debe leer un CSV con las columnas servico, receita, horas y custos. Rechaza un encabezado distinto, un servicio repetido, una cantidad de horas igual a cero, un número inválido y cualquier fila con una columna de más o de menos (esto puede pasar si se usa una coma para separar los centavos). Rechaza también los números con punto como separador de miles, como 60.000, porque Python lo interpretaría como 60. Muestra un mensaje claro en cada caso. Muestra la ganancia, la ganancia por hora, el porcentaje de los ingresos y el porcentaje de las horas, en orden de ganancia por hora. Con --mover, --de y --para, simula el traslado de horas de un servicio a otro y ajusta los ingresos y los costos en la misma proporción. Aclara que es un cálculo, no una promesa.
 ```
 
 La versión lista está en [`mapa.py`](mapa.py). Compárala con la tuya.
@@ -71,7 +71,7 @@ Verifica con `python3 mapa.py --help`. Debe aparecer la ayuda del programa.
 
 🤖 Lo hace Claude Code o Codex.
 
-Copia [`tests/test_mapa.py`](tests/test_mapa.py) del repositorio a la carpeta `tests`. Son 8 pruebas. Si tu programa usa otros nombres de funciones, pídele a la IA que ajuste el programa y deje las pruebas tal como están.
+Copia [`tests/test_mapa.py`](tests/test_mapa.py) del repositorio a la carpeta `tests`. Son 11 pruebas. Si tu programa usa otros nombres de funciones, pídele a la IA que ajuste el programa y deje las pruebas tal como están.
 
 Verifica con `python3 -m unittest discover -s tests`. La salida debe terminar en `OK` (correcto).
 

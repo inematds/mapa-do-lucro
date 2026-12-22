@@ -37,7 +37,7 @@ cd mapa-do-lucro
 python3 -m unittest discover -s tests
 ```
 
-Las 8 pruebas deben terminar con `OK` (correcto).
+Las 11 pruebas deben terminar con `OK` (correcto).
 
 ### Comandos
 
@@ -57,12 +57,12 @@ Código de salida 0: se completó el cálculo. Código de salida 2: hay un error
 |---|---|
 | `mapa.py` | el programa |
 | `exemplos/servicos.csv` | 4 servicios con cifras inventadas |
-| `tests/test_mapa.py` | 8 pruebas |
+| `tests/test_mapa.py` | 11 pruebas |
 
 ### Cómo hace los cálculos
 
 - El archivo tiene 4 columnas: `servico,receita,horas,custos`. Usa el mismo período en todas las filas.
-- Escribe los números con punto decimal: `12000` o `1250.50`. Si usas una coma (`1250,50`), el programa rechaza la fila y te avisa.
+- Escribe el número sin separador de miles y usa un punto para los decimales: `12000` o `1250.50`. Si usas un punto como separador de miles (`12.000`) o una coma decimal (`1250,50`), el programa rechaza la línea y muestra un aviso.
 - Los costos son lo que les pagas a otras personas o empresas. Tu tiempo se registra en las horas.
 - La simulación supone que los ingresos y los costos cambian en la misma proporción que las horas.
 

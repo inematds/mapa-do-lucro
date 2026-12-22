@@ -23,7 +23,7 @@ service table → number check → profit per hour and share → simulated shift
 | `PLAYBOOK.en.md` | this manual |
 | `mapa.py` | the program |
 | `exemplos/servicos.csv` | 4 services with made-up numbers |
-| `tests/test_mapa.py` | 8 tests |
+| `tests/test_mapa.py` | 11 tests |
 
 ## Step 1: Create the folder
 
@@ -60,7 +60,7 @@ Who does it — 🤖 Claude Code or Codex
 Paste this prompt.
 
 ```
-Create mapa.py using only Python’s standard library. It reads a CSV with the columns servico, receita, horas, and custos. Reject an unexpected header, a duplicate service, zero hours, an invalid number, or a row with too many or too few columns. A comma used as a decimal separator can cause the wrong column count. Show a clear error message for each case. Show profit, profit per hour, share of revenue, and share of hours. Sort the results by profit per hour. Use --mover, --de, and --para to simulate shifting hours from one service to another, adjusting revenue and costs in proportion to the hours. Make it clear that the result is an estimate.
+Create mapa.py using only Python’s standard library. It reads a CSV with the columns servico, receita, horas, and custos. Reject an unexpected header, a duplicate service, zero hours, an invalid number, or a row with too many or too few columns. A comma used as a decimal separator can cause the wrong column count. Also reject numbers that use a period as the thousands separator, such as 60.000, because Python would read it as 60. Show a clear error message for each case. Show profit, profit per hour, share of revenue, and share of hours. Sort the results by profit per hour. Use --mover, --de, and --para to simulate shifting hours from one service to another, adjusting revenue and costs in proportion to the hours. Make it clear that the result is an estimate.
 ```
 
 You’ll find the finished version in [`mapa.py`](mapa.py). Compare it with yours.
@@ -71,7 +71,7 @@ Run `python3 mapa.py --help` to check that the program displays its help text.
 
 Who does it — 🤖 Claude Code or Codex
 
-Copy [`tests/test_mapa.py`](tests/test_mapa.py) from the repository into the `tests` folder. It contains 8 tests. If your program uses different function names, ask the AI to update the program to match the tests.
+Copy [`tests/test_mapa.py`](tests/test_mapa.py) from the repository into the `tests` folder. It contains 11 tests. If your program uses different function names, ask the AI to update the program to match the tests.
 
 Run `python3 -m unittest discover -s tests` and check that it ends with `OK`.
 

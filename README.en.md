@@ -37,7 +37,7 @@ cd mapa-do-lucro
 python3 -m unittest discover -s tests
 ```
 
-All 8 tests should pass, and the test runner should display `OK`.
+All 11 tests should pass, and the test runner should display `OK`.
 
 ### Commands
 
@@ -57,12 +57,12 @@ Exit code 0 means the calculation succeeded. Exit code 2 means there is a proble
 |---|---|
 | `mapa.py` | The program |
 | `exemplos/servicos.csv` | 4 services with sample numbers |
-| `tests/test_mapa.py` | 8 tests |
+| `tests/test_mapa.py` | 11 tests |
 
 ### How the calculations work
 
 - The file has four columns named `servico,receita,horas,custos`. Use the same time period for every row.
-- Enter plain numbers such as `12000` or `1250.50`. Use a decimal point for cents. If you use a comma (`1250,50`), the program rejects the row and tells you why.
+- Enter a plain number with no thousands separator and use a period as the decimal separator, as in `12000` or `1250.50`. If a number uses a period as the thousands separator (`12.000`) or a comma as the decimal separator (`1250,50`), the program rejects the line and displays a warning.
 - Costs are what you pay to others. Record your own time in the hours column.
 - When you shift hours, the program assumes revenue and costs change in direct proportion to the hours.
 

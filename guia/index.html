@@ -289,7 +289,7 @@
 .ml .t{height:18px;border-radius:5px;background:var(--line);overflow:hidden}.ml .t i{display:block;height:100%;background:var(--sky)}.ml .t i.b{background:var(--fill)}
 .mc{display:grid;gap:8px;font:700 1rem Sora,sans-serif}.mc div{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.mc .f{border-color:var(--fill)}
 .mm{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font:600 .86rem Inter,sans-serif}.mm div{border:1px solid var(--line);border-radius:12px;padding:12px}.mm b{display:block;font:800 1.35rem Sora,sans-serif}.mm .w{grid-column:1/-1;border-color:var(--fill)}
-.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.ficha fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:grid;gap:12px;min-width:0}.ficha legend{font:800 1.05rem Sora,sans-serif;padding:0 6px}.ficha label{display:grid;gap:6px;font:600 .95rem Inter,sans-serif}.ficha input{font:500 1rem Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.ficha .res{border-left:3px solid var(--fill);padding:8px 14px;margin:0}.ficha .res b{font:800 1.3rem Sora,sans-serif}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}.ficha fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:grid;gap:12px;min-width:0}.ficha legend{font:800 1.05rem Sora,sans-serif;padding:0 6px}.ficha label{display:grid;gap:6px;font:600 .95rem Inter,sans-serif}.ficha input{font:500 1rem Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.ficha .res{border-left:3px solid var(--fill);padding:8px 14px;margin:0}.ficha .res b{font:800 1.3rem Sora,sans-serif}.ficha .per{margin:0;font-size:.95rem}.ficha input[aria-invalid=true]{border:2px solid #dc2626}.veredito{font:700 1.1rem Sora,sans-serif;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -443,20 +443,23 @@
 <section id="ficha"><div class="wrap">
 <p class="kicker">Teste aqui</p>
 <h2>Compare dois serviços, sem instalar nada</h2>
-<p class="sub">Troque os números pelos seus, sempre do mesmo período. Nada sai do seu aparelho.</p>
+<p class="sub">Troque os números pelos seus, sempre do mesmo período. Pode escrever 60000, 60.000 ou 1.250,50. Nada sai do seu aparelho.</p>
 <div class="ficha" id="fichaMl">
 <fieldset data-s="a"><legend>Serviço A</legend>
-<label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="60000"/></label>
-<label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="36000"/></label>
-<label>Horas trabalhadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
-<p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
+<label>Receita<input data-f="r" autocomplete="off" inputmode="decimal" type="text" value="60000"/></label>
+<label>Custos pagos a outros<input data-f="c" autocomplete="off" inputmode="decimal" type="text" value="36000"/></label>
+<label>Horas trabalhadas<input data-f="h" autocomplete="off" inputmode="decimal" type="text" value="400"/></label>
+<p class="per">Lucro no período: <b data-l>–</b></p>
+<p class="res">Lucro por hora: <b data-r>–</b></p></fieldset>
 <fieldset data-s="b"><legend>Serviço B</legend>
-<label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="24000"/></label>
-<label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="3000"/></label>
-<label>Horas trabalhadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
-<p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
+<label>Receita<input data-f="r" autocomplete="off" inputmode="decimal" type="text" value="24000"/></label>
+<label>Custos pagos a outros<input data-f="c" autocomplete="off" inputmode="decimal" type="text" value="3000"/></label>
+<label>Horas trabalhadas<input data-f="h" autocomplete="off" inputmode="decimal" type="text" value="60"/></label>
+<p class="per">Lucro no período: <b data-l>–</b></p>
+<p class="res">Lucro por hora: <b data-r>–</b></p></fieldset>
 </div>
-<p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>O serviço A rende mais por hora.</span><span data-g="b" hidden>O serviço B rende mais por hora.</span><span data-g="i" hidden>Os dois rendem o mesmo por hora.</span><span data-g="e" hidden>Preencha receita e custos com zero ou mais, e horas acima de zero.</span></p>
+<p class="veredito" role="status" id="fichaRes"><span data-g="a" hidden>O serviço A rende mais: <b data-d></b> a mais por hora. </span><span data-g="b" hidden>O serviço B rende mais: <b data-d></b> a mais por hora. </span><span data-g="i" hidden>Os dois rendem o mesmo por hora. </span><span data-g="pa" hidden>Os dois serviços dão prejuízo. O serviço A perde menos: <b data-d></b> a menos por hora. </span><span data-g="pb" hidden>Os dois serviços dão prejuízo. O serviço B perde menos: <b data-d></b> a menos por hora. </span><span data-g="pi" hidden>Os dois serviços dão o mesmo prejuízo por hora. </span><span data-g="na" hidden>O serviço A dá prejuízo. </span><span data-g="nb" hidden>O serviço B dá prejuízo. </span><span data-g="e" hidden>Falta um número, ou não entendi o que está no campo marcado. Escreva como 60000, 60.000 ou 1250,50. Receita e custos podem ser zero; as horas, não. </span></p>
+<p class="mut">Diferença pequena não decide nada, porque as horas costumam ser uma estimativa.</p>
 <p class="mut">Os números que já vêm preenchidos são o projeto sob medida e o workshop do exemplo do kit. Para vários serviços e para testar a troca de horas, use o programa.</p>
 </div></section>
 
@@ -561,7 +564,7 @@
 <p class="kicker">Medido</p>
 <h2>Conferido nos testes do kit</h2>
 <div class="numeros">
-<div class="numero"><b>8 de 8</b><span>testes automáticos passando em 22/12/2026: contas do exemplo, troca de horas, prejuízo, receita zero, vírgula nos centavos e arquivo errado.</span></div>
+<div class="numero"><b>11 de 11</b><span>testes automáticos passando em 22/12/2026: contas do exemplo, troca de horas, prejuízo, receita zero, ponto de milhar, vírgula nos centavos e arquivo errado.</span></div>
 <div class="numero"><b>R$ 60 × R$ 350</b><span>por hora no exemplo do kit: projeto sob medida contra workshop. Números inventados para mostrar a conta.</span></div>
 <div class="numero"><b>4 colunas</b><span>é tudo o que você preenche: serviço, receita, horas e custos.</span></div>
 </div>
@@ -590,9 +593,23 @@
 
 <script>
 (function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
-function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
-var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(Math.round(r*100)-Math.round(c*100))/h/100:NaN;x=Math.round((x+(x<0?-1:1)*1e-9*Math.max(1,Math.abs(x)))*100)/100;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
-function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a===b?'i':a>b?'a':'b';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
+var L=document.documentElement.lang,EN=/^en/.test(L),M=EN?',':'.',D=EN?'.':',';
+// lê o número digitado e devolve centésimos inteiros; na dúvida devolve null, nunca chuta
+function ler(s){s=s.trim().replace(/^(R\$|US\$|\$)\s*/,'');var m;
+if(/^\d{1,12}$/.test(s))return BigInt(s)*100n;
+if(m=/^(\d{1,12})[.,](\d{1,2})$/.exec(s))return BigInt(m[1]+(m[2]+'0').slice(0,2));
+if(m=/^([1-9]\d{0,2})((?:\.\d{3}){1,3}|(?:,\d{3}){1,3})(?:([.,])(\d{1,2}))?$/.exec(s)){var g=m[2][0];
+if(m[3]===g||(!m[3]&&m[2].length===4&&g!==M))return null;return BigInt((m[1]+m[2]).replace(/[.,]/g,'')+((m[4]||'')+'00').slice(0,2))}
+return null}
+function mostra(c){return (Number(c)/100).toLocaleString(L,{minimumFractionDigits:c%100n?2:0,maximumFractionDigits:2})}
+function divide(n,d){var s=n<0n?-1n:1n;return s*((2n*s*n+d)/(2n*d))}
+function um(k){var b=f.querySelector('[data-s="'+k+'"]'),ok=true;function v(n){var e=b.querySelector('[data-f="'+n+'"]'),x=ler(e.value);if(n==='h'&&x===0n)x=null;e.setAttribute('aria-invalid',x===null);if(x===null)ok=false;return x}
+var r=v('r'),c=v('c'),h=v('h'),l=ok?r-c:null,x=ok?divide(l*100n,h):null;
+b.querySelector('[data-l]').textContent=ok?mostra(l):'–';b.querySelector('[data-r]').textContent=ok?mostra(x):'–';return x}
+function t(){var a=um('a'),b=um('b'),z=0n,g,p='';
+if(a===null||b===null)g='e';else{var dois=a<z&&b<z;g=(dois?'p':'')+(a===b?'i':a>b?'a':'b');if(!dois)p=a<z?'na':b<z?'nb':'';
+var d=mostra(a>b?a-b:b-a);o.querySelectorAll('[data-d]').forEach(function(e){e.textContent=d})}
+o.querySelectorAll('[data-g]').forEach(function(e){var q=e.getAttribute('data-g');e.hidden=q!==g&&q!==p})}
 f.addEventListener('input',t);t()})();
 </script>
 

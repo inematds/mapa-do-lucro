@@ -2,12 +2,13 @@
 """mapa.py — mostra qual serviço seu dá lucro por hora trabalhada.
 
 Uso: python3 mapa.py servicos.csv [--mover 20 --de "Serviço A" --para "Serviço B"] [--json]
-CSV: servico,receita,horas,custos (mesmo período em todas as linhas; número simples, ex.: 12000 ou 1250.50)
+CSV: servico,receita,horas,custos (mesmo período em todas as linhas; número simples, ex.: 12000 ou 1250.50; 12.000 é recusado)
 Não usa internet nem IA. Custos = o que você paga a outros; o seu tempo aparece nas horas.
 """
-import argparse, csv, json, math, sys
+import argparse, csv, json, math, re, sys
 
 CAMPOS = ["servico", "receita", "horas", "custos"]
+NUMERO = re.compile(r"-?[0-9]{1,12}(\.[0-9]{1,2})?")  # recusa 60.000, que o Python leria como 60
 
 
 def ler(caminho):
@@ -23,11 +24,11 @@ def ler(caminho):
             if not nome or nome in vistos:
                 raise ValueError(f"linha {i}: serviço vazio ou repetido")
             vistos.add(nome)
-            try:
-                r, h, c = (float(l[k]) for k in CAMPOS[1:])
-            except (TypeError, ValueError):
-                raise ValueError(f"linha {i} ({nome}): use número simples, como 12000 ou 1250.50")
-            if not all(map(math.isfinite, (r, h, c))) or r < 0 or c < 0 or h <= 0:
+            for k in CAMPOS[1:]:
+                if not NUMERO.fullmatch(l[k].strip()):
+                    raise ValueError(f"linha {i} ({nome}), {k} = “{l[k]}”: use número simples, sem ponto de milhar e com até 2 casas. Em vez de 60.000, escreva 60000; com centavos, 1250.50")
+            r, h, c = (float(l[k]) for k in CAMPOS[1:])
+            if r < 0 or c < 0 or h <= 0:
                 raise ValueError(f"linha {i} ({nome}): horas acima de zero; receita e custos sem sinal negativo")
             out.append(dict(servico=nome, receita=r, horas=h, custos=c))
     if not out:
@@ -60,7 +61,7 @@ def mover(servicos, horas, de, para):
     return novo
 
 
-def br(v): return f"{v:,.0f}".replace(",", ".")
+def br(v): return f"{round(v) + 0:,}".replace(",", ".")  # round() evita mostrar "-0"
 
 
 def texto(m):
@@ -88,7 +89,7 @@ def main(argv=None):
     if "simulado" in r:
         dif = r["simulado"]["lucro"] - r["hoje"]["lucro"]
         print(f"\nMovendo {a.mover:g} horas de “{a.de}” para “{a.para}”:\n{texto(r['simulado'])}")
-        print(f"\nDiferença no lucro: {'+' if dif >= 0 else '-'}{br(abs(dif))}. É uma conta, não uma promessa: ela supõe que você vende as horas novas pelo mesmo valor.")
+        print(f"\nDiferença no lucro: {'+' if round(dif) >= 0 else '-'}{br(abs(dif))}. É uma conta, não uma promessa: ela supõe que você vende as horas novas pelo mesmo valor.")
     return 0
 
 
