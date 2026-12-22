@@ -4,7 +4,7 @@ From an empty folder to a working kit.
 
 ## What you’ll build
 
-A calculator that shows how much profit you make per hour on each service and simulates shifting hours from one service to another.
+A calculator that shows how much profit you earn per hour on each service and simulates shifting hours from one service to another.
 
 ```
 tabela de serviços → conferência dos números → lucro por hora e peso → simulação da troca → decisão
@@ -12,18 +12,18 @@ tabela de serviços → conferência dos números → lucro por hora e peso → 
 
 ## Before you start
 
-- Python 3.8 or newer. Tested on Linux on 22 December 2026.
-- No extra cost. If you use Claude Code or Codex, your existing subscription covers it.
+- Python 3.8 or later. Tested on Linux on 22/12/2026.
+- There’s no extra cost. If you use Claude Code or Codex, you can use the subscription you already have.
 
-## Final project structure
+## The final file layout
 
 | File | What it’s for |
 |---|---|
-| `README.md` | Overview and commands |
-| `PLAYBOOK.md` | This guide |
-| `mapa.py` | The program |
+| `README.md` | overview and commands |
+| `PLAYBOOK.md` | this manual |
+| `mapa.py` | the program |
 | `exemplos/servicos.csv` | 4 services with made-up numbers |
-| `tests/test_mapa.py` | 7 tests |
+| `tests/test_mapa.py` | 8 tests |
 
 ## Step 1: Create the folder
 
@@ -35,13 +35,13 @@ cd mapa-do-lucro
 git init
 ```
 
-Run `ls` to check that the new folders appear.
+Run `ls` to check that the folders you created appear.
 
 ## Step 2: Create the example file
 
 Who does it — 🧠 you
 
-Put the following in `exemplos/servicos.csv`:
+Put this in `exemplos/servicos.csv`.
 
 ```csv
 servico,receita,horas,custos
@@ -57,21 +57,21 @@ Run `ls exemplos` to check that servicos.csv appears.
 
 Who does it — 🤖 Claude Code or Codex
 
-Paste this prompt:
+Paste this prompt.
 
 ```
-Create mapa.py using only Python’s standard library. Read a CSV with the columns servico, receita, horas, and custos. Reject an incorrect header, a duplicate service, zero hours, or an invalid number, and show a clear error message. Show profit, profit per hour, share of revenue, and share of hours. Sort the services by profit per hour. Use --mover, --de, and --para to simulate moving hours from one service to another. Scale revenue and costs in proportion to the hours, and make it clear that the result is an estimate, not a promise.
+Create mapa.py using only Python’s standard library. It reads a CSV with the columns servico, receita, horas, and custos. Reject an unexpected header, a duplicate service, zero hours, an invalid number, or a row with too many or too few columns. A comma used as a decimal separator can cause the wrong column count. Show a clear error message for each case. Show profit, profit per hour, share of revenue, and share of hours. Sort the results by profit per hour. Use --mover, --de, and --para to simulate shifting hours from one service to another, adjusting revenue and costs in proportion to the hours. Make it clear that the result is an estimate.
 ```
 
-The finished version is in [`mapa.py`](mapa.py). Compare it with yours.
+You’ll find the finished version in [`mapa.py`](mapa.py). Compare it with yours.
 
-Run `python3 mapa.py --help` to check that the program shows its help text.
+Run `python3 mapa.py --help` to check that the program displays its help text.
 
 ## Step 4: Create the tests
 
 Who does it — 🤖 Claude Code or Codex
 
-Copy [`tests/test_mapa.py`](tests/test_mapa.py) from the repository into the `tests` folder. It contains 7 tests. If your program uses different function names, ask the AI to update the program to match the tests.
+Copy [`tests/test_mapa.py`](tests/test_mapa.py) from the repository into the `tests` folder. It contains 8 tests. If your program uses different function names, ask the AI to update the program to match the tests.
 
 Run `python3 -m unittest discover -s tests` and check that it ends with `OK`.
 
@@ -83,14 +83,14 @@ Run `python3 mapa.py exemplos/servicos.csv` and check that Workshop para equipe 
 
 ## Scheduling
 
-You can run the program whenever you need to make a decision.
+Run the program whenever you need to make a decision.
 
 ## Troubleshooting
 
-- **`use número simples` (use a plain number)** — Remove the R$, the thousands separator, and the decimal comma. Enter `12.000,00` as `12000`.
-- **`a primeira linha tem de ser` (the first line must be)** — Your spreadsheet exported the file with semicolons. Save it as a comma-separated CSV.
+- **`use número simples` (use a plain number).** Remove the R$, the thousands separator, and the decimal comma. `12.000,00` becomes `12000`.
+- **`a primeira linha tem de ser` (the first line must be).** Your spreadsheet used semicolons as separators when it exported the file. Save it as a comma-separated CSV.
 
 ## Next steps
 
-- Add a column for hours spent on sales so you can see what it costs to win each client.
-- Run the analysis by client instead of by service.
+- Add a column for time spent on sales so you can see how much it costs to win each customer.
+- Run the calculation by customer instead of by service.

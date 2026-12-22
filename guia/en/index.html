@@ -443,20 +443,20 @@
 <section id="ficha"><div class="wrap">
 <p class="kicker">Try it here</p>
 <h2>Compare two services without installing anything</h2>
-<p class="sub">Enter your own numbers. Use the same time period for both services. Your data stays on your device.</p>
+<p class="sub">Enter your own numbers. Use the same time period for both services. Nothing leaves your device.</p>
 <div class="ficha" id="fichaMl">
 <fieldset data-s="a"><legend>Service A</legend>
 <label>Revenue<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="60000"/></label>
 <label>Costs paid to others<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="36000"/></label>
-<label>Hours you worked<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
+<label>Hours worked<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
 <p class="res" aria-live="polite">Profit per hour: <b data-r>–</b></p></fieldset>
 <fieldset data-s="b"><legend>Service B</legend>
 <label>Revenue<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="24000"/></label>
 <label>Costs paid to others<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="3000"/></label>
-<label>Hours you worked<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
+<label>Hours worked<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
 <p class="res" aria-live="polite">Profit per hour: <b data-r>–</b></p></fieldset>
 </div>
-<p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>Service A earns more profit per hour.</span><span data-g="b" hidden>Service B earns more profit per hour.</span><span data-g="i" hidden>Both services earn the same profit per hour.</span><span data-g="e" hidden>Enter zero or more for revenue and costs, and more than zero for hours.</span></p>
+<p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>Service A has a higher profit per hour.</span><span data-g="b" hidden>Service B has a higher profit per hour.</span><span data-g="i" hidden>Both services have the same profit per hour.</span><span data-g="e" hidden>Enter zero or more for revenue and costs, and more than zero for hours worked.</span></p>
 <p class="mut">The numbers shown are for the custom project and the workshop in the kit’s example. Use the program to compare more services and see what happens when you shift hours from one service to another.</p>
 </div></section>
 
@@ -566,11 +566,11 @@
 <p class="kicker">Measured</p>
 <h2>Verified by the kit’s tests</h2>
 <div class="numeros">
-<div class="numero"><b>7 out of 7</b><span>automated tests passed on December 22, 2026. They checked the example calculations, changes to hours, a loss, zero revenue, and the wrong file.</span></div>
-<div class="numero"><b>R$60 vs. R$350</b><span>per hour in the kit’s example, comparing a custom project with a workshop. The numbers are made up to show how the math works.</span></div>
+<div class="numero"><b>8 out of 8</b><span>automated tests passed on December 22, 2026. They cover the example calculations, changes to hours, a loss, zero revenue, commas as decimal separators, and the wrong file.</span></div>
+<div class="numero"><b>R$ 60 × R$ 350</b><span>per hour in the kit’s example, comparing a custom project with a workshop. The numbers are made up to show how the math works.</span></div>
 <div class="numero"><b>4 columns</b><span>are all you need to fill in: service, revenue, hours, and costs.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">You’ll find the tests in the kit’s tests folder and the example in exemplos/servicos.csv.</p>
+<p class="sub" style="font-size:.93rem">The tests are in the kit’s tests folder. The example is in exemplos/servicos.csv.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -586,7 +586,7 @@
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
-<h2>Which of your services do you think earns you the most profit per hour?</h2>
+<h2>Which of your services do you think earns you the most per hour?</h2>
 <p>The Mapa do Lucro kit is free to use online at inema.club.</p>
 <div class="cta"><a class="btn" href="#ficha">Compare two services now</a></div>
 <p class="tresv"><a href="https://github.com/inematds/mapa-do-lucro/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a> · <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">The kit on GitHub</a></p>
@@ -596,7 +596,7 @@
 <script>
 (function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
 function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
-var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(r-c)/h:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
+var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?Math.round((r-c)/h*100)/100:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
 function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a>b?'a':b>a?'b':'i';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
 f.addEventListener('input',t);t()})();
 </script>

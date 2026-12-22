@@ -448,12 +448,12 @@
 <fieldset data-s="a"><legend>Serviço A</legend>
 <label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="60000"/></label>
 <label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="36000"/></label>
-<label>Horas suas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
+<label>Horas trabalhadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
 <p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
 <fieldset data-s="b"><legend>Serviço B</legend>
 <label>Receita<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="24000"/></label>
 <label>Custos pagos a outros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="3000"/></label>
-<label>Horas suas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
+<label>Horas trabalhadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
 <p class="res" aria-live="polite">Lucro por hora: <b data-r>–</b></p></fieldset>
 </div>
 <p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>O serviço A rende mais por hora.</span><span data-g="b" hidden>O serviço B rende mais por hora.</span><span data-g="i" hidden>Os dois rendem o mesmo por hora.</span><span data-g="e" hidden>Preencha receita e custos com zero ou mais, e horas acima de zero.</span></p>
@@ -561,7 +561,7 @@
 <p class="kicker">Medido</p>
 <h2>Conferido nos testes do kit</h2>
 <div class="numeros">
-<div class="numero"><b>7 de 7</b><span>testes automáticos passando em 22/12/2026: contas do exemplo, troca de horas, prejuízo, receita zero e arquivo errado.</span></div>
+<div class="numero"><b>8 de 8</b><span>testes automáticos passando em 22/12/2026: contas do exemplo, troca de horas, prejuízo, receita zero, vírgula nos centavos e arquivo errado.</span></div>
 <div class="numero"><b>R$ 60 × R$ 350</b><span>por hora no exemplo do kit: projeto sob medida contra workshop. Números inventados para mostrar a conta.</span></div>
 <div class="numero"><b>4 colunas</b><span>é tudo o que você preenche: serviço, receita, horas e custos.</span></div>
 </div>
@@ -591,7 +591,7 @@
 <script>
 (function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
 function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
-var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(r-c)/h:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
+var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?Math.round((r-c)/h*100)/100:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
 function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a>b?'a':b>a?'b':'i';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
 f.addEventListener('input',t);t()})();
 </script>

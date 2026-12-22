@@ -37,7 +37,7 @@ cd mapa-do-lucro
 python3 -m unittest discover -s tests
 ```
 
-Os 7 testes têm de terminar em `OK`.
+Os 8 testes têm de terminar em `OK`.
 
 ### Comandos
 
@@ -55,12 +55,12 @@ Saída 0: conta feita. Saída 2: arquivo ou opção com erro, com a explicação
 |---|---|
 | `mapa.py` | o programa |
 | `exemplos/servicos.csv` | 4 serviços com números inventados |
-| `tests/test_mapa.py` | 7 testes |
+| `tests/test_mapa.py` | 8 testes |
 
 ### Como ele decide
 
 - O arquivo tem 4 colunas: `servico,receita,horas,custos`. Use o mesmo período em todas as linhas.
-- Número simples, com ponto nos centavos: `12000` ou `1250.50`.
+- Número simples, com ponto nos centavos: `12000` ou `1250.50`. Com vírgula (`1250,50`) o programa recusa a linha e avisa.
 - Custo é o que você paga a outros. O seu tempo entra nas horas.
 - A troca supõe que receita e custos acompanham as horas na mesma proporção.
 

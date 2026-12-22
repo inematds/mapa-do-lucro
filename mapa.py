@@ -17,6 +17,8 @@ def ler(caminho):
             raise ValueError("a primeira linha tem de ser: " + ",".join(CAMPOS))
         out, vistos = [], set()
         for i, l in enumerate(d, 2):
+            if None in l or None in l.values():  # vírgula decimal cria uma coluna a mais e mudaria a conta
+                raise ValueError(f"linha {i}: tem de ter 4 colunas. Nos centavos use ponto (1250.50), não vírgula")
             nome = (l["servico"] or "").strip()
             if not nome or nome in vistos:
                 raise ValueError(f"linha {i}: serviço vazio ou repetido")

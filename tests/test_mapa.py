@@ -25,6 +25,10 @@ class T(unittest.TestCase):
     def test_csv_ruim(self):
         for t in ("x,y\n1,2\n", CAB, CAB + "a,1,0,0\n", CAB + "a,-1,1,0\n", CAB + "a,mil,1,0\n", CAB + "a,nan,1,0\n", CAB + "a,1,1,0\na,1,1,0\n"):
             with self.assertRaises(ValueError): self.ler(t)
+    def test_virgula_nos_centavos_e_recusada(self):
+        for l in ("Arte,1250,50,10,200\n", "Arte,1250,50\n", 'Arte,"1250,50",10,200\n'):
+            with self.assertRaises(ValueError): self.ler(CAB + l)
+        self.assertEqual(self.ler(CAB + "Arte,1250.50,10,200\n")[0]["receita"], 1250.5)
     def test_opcoes_juntas(self): self.assertEqual(m.main([str(R / "exemplos/servicos.csv"), "--mover", "5"]), 2)
 
 if __name__ == "__main__": unittest.main()

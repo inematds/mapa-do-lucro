@@ -443,21 +443,21 @@
 <section id="ficha"><div class="wrap">
 <p class="kicker">Prueba aquí</p>
 <h2>Compara dos servicios sin instalar nada</h2>
-<p class="sub">Ingresa tus propios números. Usa datos del mismo período. Todos los datos se quedan en tu dispositivo.</p>
+<p class="sub">Ingresa tus propios datos. Usa el mismo período para ambos servicios. Nada sale de tu dispositivo.</p>
 <div class="ficha" id="fichaMl">
 <fieldset data-s="a"><legend>Servicio A</legend>
 <label>Ingresos<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="60000"/></label>
 <label>Costos pagados a terceros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="36000"/></label>
-<label>Horas que trabajaste<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
+<label>Horas trabajadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="400"/></label>
 <p class="res" aria-live="polite">Ganancia por hora: <b data-r>–</b></p></fieldset>
 <fieldset data-s="b"><legend>Servicio B</legend>
 <label>Ingresos<input data-f="r" inputmode="decimal" min="0" step="any" type="number" value="24000"/></label>
 <label>Costos pagados a terceros<input data-f="c" inputmode="decimal" min="0" step="any" type="number" value="3000"/></label>
-<label>Horas que trabajaste<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
+<label>Horas trabajadas<input data-f="h" inputmode="decimal" min="0" step="any" type="number" value="60"/></label>
 <p class="res" aria-live="polite">Ganancia por hora: <b data-r>–</b></p></fieldset>
 </div>
 <p class="mut" role="status" id="fichaRes"><span data-g="a" hidden>El servicio A deja más ganancia por hora.</span><span data-g="b" hidden>El servicio B deja más ganancia por hora.</span><span data-g="i" hidden>Los dos dejan la misma ganancia por hora.</span><span data-g="e" hidden>Ingresa cero o más en ingresos y costos, y un valor mayor que cero en horas.</span></p>
-<p class="mut">Los números iniciales son del proyecto a medida y del taller que aparecen en el ejemplo del kit. Usa el programa para comparar varios servicios y ver qué pasa si pasas horas de uno a otro.</p>
+<p class="mut">Los datos precargados son del proyecto a medida y del taller del ejemplo del kit. Usa el programa para comparar más servicios o ver qué pasa al pasar horas de un servicio a otro.</p>
 </div></section>
 
 <section id="importantes"><div class="wrap">
@@ -566,9 +566,9 @@
 <p class="kicker">Medido</p>
 <h2>Verificado con las pruebas del kit</h2>
 <div class="numeros">
-<div class="numero"><b>7 de 7</b><span>pruebas automatizadas superadas el 22 de diciembre de 2026: cálculos del ejemplo, cambio de horas, pérdidas, ingresos en cero y archivo incorrecto.</span></div>
-<div class="numero"><b>R$ 60 × R$ 350</b><span>por hora en el ejemplo del kit: un proyecto a medida frente a un taller. Las cifras son ficticias y sirven para mostrar cómo se calcula.</span></div>
-<div class="numero"><b>4 columnas</b><span>son todo lo que llenas: servicio, ingresos, horas y costos.</span></div>
+<div class="numero"><b>8 de 8</b><span>pruebas automáticas superadas el 22 de diciembre de 2026: cálculos del ejemplo, cambio de horas, pérdidas, ingresos en cero, coma decimal y archivo incorrecto.</span></div>
+<div class="numero"><b>R$ 60 × R$ 350</b><span>por hora en el ejemplo del kit: un proyecto a medida frente a un taller. Las cifras son ficticias y sirven para mostrar el cálculo.</span></div>
+<div class="numero"><b>4 columnas</b><span>es todo lo que llenas: servicio, ingresos, horas y costos.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Las pruebas están en la carpeta tests del kit. El ejemplo está en exemplos/servicos.csv.</p>
 </div></section>
@@ -586,17 +586,17 @@
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
-<h2>¿Cuál de tus servicios crees que te deja más ganancia por hora?</h2>
-<p>El kit Mapa de Ganancias es gratis en inema.club, directo en internet.</p>
+<h2>¿Con cuál de tus servicios crees que ganas más por hora?</h2>
+<p>El kit Mapa do Lucro es gratis en inema.club, directo en internet.</p>
 <div class="cta"><a class="btn" href="#ficha">Comparar dos servicios ahora</a></div>
-<p class="tresv"><a href="https://github.com/inematds/mapa-do-lucro/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Crear desde cero (guía paso a paso)</a> · <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">El kit en GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/mapa-do-lucro/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> · <a href="https://github.com/inematds/mapa-do-lucro" target="_blank" rel="noopener">El kit en GitHub</a></p>
 </div></section>
 
 
 <script>
 (function(){var f=document.getElementById('fichaMl'),o=document.getElementById('fichaRes');if(!f)return;
 function um(k){var b=f.querySelector('[data-s="'+k+'"]');function v(n){var e=b.querySelector('[data-f="'+n+'"]');return e.value===''?NaN:+e.value}
-var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?(r-c)/h:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
+var r=v('r'),c=v('c'),h=v('h'),x=(r>=0&&c>=0&&h>0)?Math.round((r-c)/h*100)/100:NaN;b.querySelector('[data-r]').textContent=isNaN(x)?'–':x.toLocaleString(document.documentElement.lang,{maximumFractionDigits:2});return x}
 function t(){var a=um('a'),b=um('b'),g=isNaN(a)||isNaN(b)?'e':a>b?'a':b>a?'b':'i';o.querySelectorAll('[data-g]').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g})}
 f.addEventListener('input',t);t()})();
 </script>

@@ -23,7 +23,7 @@ tabela de serviços → conferência dos números → lucro por hora e peso → 
 | `PLAYBOOK.md` | este manual |
 | `mapa.py` | o programa |
 | `exemplos/servicos.csv` | 4 serviços com números inventados |
-| `tests/test_mapa.py` | 7 testes |
+| `tests/test_mapa.py` | 8 testes |
 
 ## Passo 1: Criar a pasta
 
@@ -60,7 +60,7 @@ Quem faz: 🤖 Claude Code ou Codex
 Cole este pedido:
 
 ```
-Crie mapa.py, em Python puro. Ele lê um CSV com servico, receita, horas e custos. Recuse cabeçalho diferente, serviço repetido, horas zeradas e número inválido, com mensagem clara. Mostre lucro, lucro por hora, peso na receita e peso nas horas, em ordem de lucro por hora. Com --mover, --de e --para, simule levar horas de um serviço para outro, com receita e custos na mesma proporção, e avise que é uma conta, não uma promessa.
+Crie mapa.py, em Python puro. Ele lê um CSV com servico, receita, horas e custos. Recuse cabeçalho diferente, serviço repetido, horas zeradas, número inválido e linha com coluna a mais ou a menos (é o que a vírgula nos centavos causa), com mensagem clara. Mostre lucro, lucro por hora, peso na receita e peso nas horas, em ordem de lucro por hora. Com --mover, --de e --para, simule levar horas de um serviço para outro, com receita e custos na mesma proporção, e avise que é uma conta, não uma promessa.
 ```
 
 A versão pronta está em [`mapa.py`](mapa.py). Compare com a sua.
@@ -71,7 +71,7 @@ Conferência: `python3 mapa.py --help` → mostra a ajuda do programa.
 
 Quem faz: 🤖 Claude Code ou Codex
 
-Copie [`tests/test_mapa.py`](tests/test_mapa.py) do repositório para a pasta `tests`. São 7 testes. Se o seu programa usa outros nomes de função, peça à IA para ajustar o programa, não os testes.
+Copie [`tests/test_mapa.py`](tests/test_mapa.py) do repositório para a pasta `tests`. São 8 testes. Se o seu programa usa outros nomes de função, peça à IA para ajustar o programa, não os testes.
 
 Conferência: `python3 -m unittest discover -s tests` → termina em `OK`.
 
