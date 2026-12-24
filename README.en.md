@@ -25,6 +25,23 @@ Read the repository at https://github.com/inematds/mapa-do-lucro (README.en.md a
 **Don’t have Claude Code or Codex?** They may require a subscription. The [guide](https://inematds.github.io/mapa-do-lucro/guia/en/) has a form you can use to compare two services right on the page, for free and without installing anything.
 **Where can you download it?** There is no installer. The repository is at https://github.com/inematds/mapa-do-lucro.
 
+## What’s in the kit
+
+This kit helps you find out which of your services makes the most profit per hour and test a shift in hours on paper before you sell more. Here’s what you get:
+
+**What the program does**
+
+- **[Profit per hour](mapa.py)**: shows the profit and profit per hour for each service, ranked from highest to lowest, plus the total.
+- **[Share of revenue and hours](mapa.py)**: shows how much of your revenue each service brings in and how much of your hours it takes, as percentages.
+- **[Shifting hours](mapa.py)**: simulates moving hours from one service to another and shows the difference in profit, assuming you can sell them at the same rate.
+- **[Number check](mapa.py)**: rejects mistyped numbers, duplicate services, or zero hours and explains what to fix.
+
+**What's included**
+
+- **[Example table](exemplos/servicos.csv)**: includes 4 services with made-up numbers; you copy it and replace them with your own.
+- **[Playbook](PLAYBOOK.en.md)**: teaches you how to build the kit from scratch in 5 steps, with a ready-made prompt for your AI to create the program.
+- **[Automated tests](tests/test_mapa.py)**: checks in 11 tests that the math, the shift in hours, and the error messages work.
+
 ---
 
 ## Technical setup

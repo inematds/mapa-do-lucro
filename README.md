@@ -25,6 +25,23 @@ Leia o repositório https://github.com/inematds/mapa-do-lucro (o README e o mapa
 **Não tem o Claude Code nem o Codex?** Eles podem exigir assinatura. O [guia](https://inematds.github.io/mapa-do-lucro/guia/) tem uma ficha para comparar dois serviços na própria página, grátis e sem instalar nada.
 **Onde baixar?** Não há instalador. O repositório é https://github.com/inematds/mapa-do-lucro.
 
+## O que vem no kit
+
+Este kit serve para você descobrir qual serviço seu deixa mais lucro por hora e testar no papel uma troca de horas antes de sair vendendo mais. Para isso, você recebe:
+
+**O que o programa faz**
+
+- **[Lucro por hora](mapa.py)**: mostra o lucro e o lucro por hora de cada serviço, do que mais rende ao que menos rende, e o total.
+- **[Peso na receita e no tempo](mapa.py)**: mostra quanto cada serviço traz da receita e quanto ocupa das suas horas, em porcentagem.
+- **[Troca de horas](mapa.py)**: simula levar horas de um serviço para outro e mostra a diferença no lucro, supondo que você venda pelo mesmo valor.
+- **[Conferência dos números](mapa.py)**: recusa número mal escrito, serviço repetido ou horas zeradas e explica o que corrigir.
+
+**O que vem junto**
+
+- **[Tabela de exemplo](exemplos/servicos.csv)**: traz 4 serviços com números inventados; você copia e troca pelos seus.
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o kit do zero em 5 passos, com um pedido pronto para a sua IA criar o programa.
+- **[Testes automáticos](tests/test_mapa.py)**: confere em 11 testes se as contas, a troca de horas e os avisos de erro funcionam.
+
 ---
 
 ## Instalação técnica
